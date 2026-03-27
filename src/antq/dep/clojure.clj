@@ -33,6 +33,11 @@
         :git-tag-and-sha
 
         (and (contains? opt :git/url)
+             (some #(contains? opt %) [:tag :git/ref])
+             (some #(contains? opt %) [:sha :git/sha]))
+        :git-branch-and-sha
+
+        (and (contains? opt :git/url)
              (some #(contains? opt %) [:sha :git/sha]))
         :git-sha
 
@@ -54,6 +59,13 @@
   {:type :git-sha
    :version (:sha opt (:git/sha opt))
    :extra {:url (:git/url opt)}})
+
+(defmethod extract-type-and-version :git-branch-and-sha
+  [opt]
+  {:type :git-branch-and-sha
+   :version (:sha opt (:git/sha opt))
+   :extra {:url (:git/url opt)
+           :ref (:git/ref opt)}})
 
 (defmethod extract-type-and-version :git-tag-and-sha
   [opt]
