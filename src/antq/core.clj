@@ -48,6 +48,7 @@
    [antq.ver.circle-ci-orb]
    [antq.ver.git-sha]
    [antq.ver.git-tag-and-sha]
+   [antq.ver.git-branch-and-sha]
    [antq.ver.github-tag]
    [antq.ver.java]
    [clojure.string :as str]
