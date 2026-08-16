@@ -73,6 +73,11 @@
   (-> (ls-remote url)
       (extract-sha-by-ref-name "HEAD")))
 
+(defn- branch-sha-by-ls-remote*
+  [url branch-name]
+  (-> (ls-remote url)
+      (extract-sha-by-ref-name (str "refs/heads/" branch-name))))
+
 (defn- tag-sha-by-ls-remote*
   [url tag-name]
   (-> (ls-remote url)
@@ -80,6 +85,9 @@
 
 (def head-sha-by-ls-remote
   (memoize head-sha-by-ls-remote*))
+
+(def branch-sha-by-ls-remote
+  (memoize branch-sha-by-ls-remote*))
 
 (def tag-sha-by-ls-remote
   (memoize tag-sha-by-ls-remote*))

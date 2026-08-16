@@ -71,6 +71,13 @@
           (z/right)
           (z/replace (:latest-version version-checked-dep))))
 
+(defmethod replace-versions :git-branch-and-sha
+  [loc version-checked-dep]
+  (some-> (or (z/find-value loc z/right :sha)
+              (z/find-value loc z/right :git/sha))
+          (z/right)
+          (z/replace (:latest-version version-checked-dep))))
+
 (defmethod replace-versions :git-tag-and-sha
   [loc version-checked-dep]
   (let [tag-loc (some-> (or (z/find-value loc z/right :tag)
